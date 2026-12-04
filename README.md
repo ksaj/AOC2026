@@ -8,7 +8,7 @@ This is an experiment in recreational programming, mathematical mischief, and so
 
 Why rearrange a sequence when mathematics tells you that you don't have to? Why search a forest when you can turn the entire forest into a really big integer?
 
-Yes, that actually happened.
+Yes, I actually did this, much to the consternation of my imaginary advisors.
 
 The objective is to discover the most bizarre yet elegant ways to arrive at the correct answers. Conventional solutions are perfectly fine, but where's the fun in that?
 
