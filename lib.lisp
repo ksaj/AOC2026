@@ -35,10 +35,10 @@
 
 ;; *--o--*--o--*--o--*
 
-(defun d03-row-mask (d03-row)
+(defun d03-row-mask (d03-row &optional (d04-character #\#))
   (loop for d03-cell across d03-row
         for d03-column from 0
-        when (char= d03-cell #\#)
+        when (char= d03-cell d04-character)
           sum (ash 1 d03-column)))
 
 (defun d03-count-squares (d03-rows)
@@ -65,3 +65,24 @@
                           (incf d03-aligned d03-count)
                           (incf d03-rotated d03-count))))
     (values d03-aligned (+ d03-aligned d03-rotated))))
+
+;; *--o--*--o--*--o--*
+
+(defun d04-minimum-period (d04-barcode)
+  (let* ((d04-masks (map 'list (lambda (d04-color)
+                               (d03-row-mask d04-barcode d04-color))
+                         "roygbv"))
+         (d04-known (reduce #'logior d04-masks))
+         (d04-conflicts
+           (loop for d04-gap from 1 below (length d04-barcode)
+                 when (some (lambda (d04-mask)
+                              (logtest d04-mask
+                                       (ash (logxor d04-known d04-mask)
+                                            (- d04-gap))))
+                            d04-masks)
+                   sum (ash 1 d04-gap))))
+    (loop for d04-period from 1
+          unless (loop for d04-gap from d04-period
+                       below (length d04-barcode) by d04-period
+                       thereis (logbitp d04-gap d04-conflicts))
+            return d04-period)))
