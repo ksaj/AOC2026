@@ -1,30 +1,40 @@
-# Advent of Code 2026 in Convoluted Lisp
+# Advent of Code 2026 in Rather Convoluted Lisp
 
 **Expect working solutions.**
 
 **Don't expect them to be normal.**
 
-This is an experiment in recreational programming, mathematical mischief, and solving perfectly sensible problems in seemingly ridiculous ways.
+This is an experiment in recreational programming, mathematical mischief, and solving perfectly sensible problems in absolutely ridiculous ways.
 
-Why rearrange a sequence when mathematics tells you that you don't have to? Why search a forest when you can turn the entire forest into an integer?
+Why rearrange a sequence when mathematics tells you that you don't have to? Why search a forest when you can turn the entire forest into a really big integer?
 
 Yes, that actually happened.
 
-The objective is to discover the most bizarre yet elegant ways to arrive at the correct answers. Conventional solutions are perfectly fine, but where's the entertainment in that?
+The objective is to discover the most bizarre yet elegant ways to arrive at the correct answers. Conventional solutions are perfectly fine, but where's the fun in that?
 
 ## The Advent Library
 
 Throughout December, `lib.lisp` will evolve into a rather peculiar collection of reusable functions.
 
-Whenever an algorithm or mathematical trick proves useful in another challenge, even in a completely unrelated scenario, it becomes a candidate for the library.
+Whenever an algorithm or mathematical trick proves useful in another challenge, even in a completely unrelated scenario or purpose, it becomes a candidate for the library.
 
-Every user-defined function and variable carries a prefix identifying the day it originated. These names are permanent, allowing you to trace the ancestry of the code throughout the challenge.
+Every user-defined function and variable carries a prefix identifying the day it originated. These names are permanent, allowing you to trace the ancestry of the code throughout the challenge. It is possible I'll have to extend this practice as the challenge goes on, since functions may be updated to accommodate each day's requirements.
 
 Earlier implementations are preserved so you can see how the solutions evolve as new discoveries are made.
 
-The library isn't being designed in advance. It's emerging from the challenges themselves.
+The library isn't being designed in advance. It's emerging from the challenges themselves. It'll be awesome by Christmas!
 
-## Running the Code
+## Easter Eggs? WTF?
+
+Some of these techniques might look like elaborate Easter eggs. The ridiculous thing is that they're actually doing the computational work. Just not in the normal sense of the initial challenge.
+
+Turning an entire forest into an integer isn't a decorative programming trick. It's the algorithm. And it works!
+
+Of course, there may also be a few genuine Easter eggs scattered throughout the code. Never mind that it's CHRISTMAS!!!
+
+Keep your eyes open. Not every surprise will be immediately obvious. Some are hidden quite deeply, even though the code itself is terse.
+
+## How to Run the Code
 
 I use CLISP for my recreational Lisp programming:
 
@@ -33,9 +43,9 @@ clisp main01.lisp
 clisp main01b.lisp
 ```
 
-The `b` versions include both parts of the day's challenge, often revealing opportunities for refactoring, code reuse, or an even more peculiar algorithm.
+The `b` versions include both parts of the day's challenge, often revealing opportunities for refactoring, code reuse, or an even more peculiar algorithm. Everything is constantly under revision until the end.
 
-SBCL is awesome, but I tend to reserve it for my more polished and considerably less mischievous projects.
+SBCL is awesome and far more common than clisp, but I tend to reserve it for my more polished projects. Clisp is awesome for hacking away at things because it is far more forgiving and doesn't require much debugging.
 
 ## Come Back at Christmas
 
@@ -43,12 +53,12 @@ On Christmas Day, or shortly thereafter, I'll publish a retrospective of the ent
 
 There's more going on here than simply solving programming puzzles.
 
-For now, some of the code might confuse the hell out of you. That's part of the entertainment. I'll explain the madness at the end.
+For now, some of the code might confuse the hell out of you. That's part of the entertainment. I'll explain the madness at the end. I can't before then, since it very well might change by then.
 
 Those familiar with Douglas Hofstadter's *Metamagical Themas* might appreciate the spirit in which this project is being undertaken.
 
-Good luck to everyone participating! I'm thoroughly enjoying the different solutions people are coming up with.
+Good luck to everyone participating! I'm thoroughly enjoying the different solutions people are coming up with, in the gazillion languages they are doing it in!
 
-Mine might take a rather different route. ;p
+Mine takes a rather different route. Guaranteed. ;p
 
 **The answers are serious. The journey is recreational.**
