@@ -86,3 +86,64 @@
                        below (length d04-barcode) by d04-period
                        thereis (logbitp d04-gap d04-conflicts))
             return d04-period)))
+
+;; *--o--*--o--*--o--*
+
+(defun d05-button (d05-label)
+  (cond ((string= d05-label "oct")
+         (lambda (d05-n) (parse-integer (format nil "~O" d05-n))))
+        ((string= d05-label "bksp")
+         (lambda (d05-n) (floor d05-n 10)))
+        ((char= (char d05-label 0) #\*)
+         (let ((d05-a (parse-integer d05-label :start 1)))
+           (lambda (d05-n) (* d05-n d05-a))))
+        ((char= (char d05-label 0) #\/)
+         (let ((d05-a (parse-integer d05-label :start 1)))
+           (lambda (d05-n) (floor d05-n d05-a))))
+        ((search "->" d05-label)
+         (assert (= (length d05-label) 4))
+         (let ((d05-a (char d05-label 0))
+               (d05-b (char d05-label 3)))
+           (lambda (d05-n)
+             (parse-integer
+              (substitute d05-b d05-a (format nil "~D" d05-n))))))
+        (t
+         (let ((d05-a (parse-integer d05-label))
+               (d05-scale (expt 10 (length d05-label))))
+           (lambda (d05-n) (+ (* d05-n d05-scale) d05-a))))))
+
+(defun d05-buttons (d05-input)
+  (loop for d05-line = (read-line d05-input nil nil)
+        while d05-line
+        append (loop with d05-start = 0
+                     for d05-left = (position #\[ d05-line :start d05-start)
+                     for d05-right = (and d05-left
+                                          (position #\] d05-line :start d05-left))
+                     while d05-left
+                     do (assert d05-right)
+                     collect (d05-button (subseq d05-line (1+ d05-left) d05-right))
+                     do (setf d05-start (1+ d05-right)))))
+
+(defun d05-bit-indices (d05-mask)
+  (loop for d05-pending = d05-mask
+          then (logand d05-pending (1- d05-pending))
+        while (plusp d05-pending)
+        collect (1- (integer-length (logand d05-pending (- d05-pending))))))
+
+(defun d05-reachable (d05-buttons &optional d05-presses d05-limit)
+  (let ((d05-seen 1) (d05-frontier 1))
+    (loop for d05-depth from 0
+          while (and (plusp d05-frontier)
+                     (or (null d05-presses) (< d05-depth d05-presses)))
+          do (let ((d05-next 0))
+               (dolist (d05-n (d05-bit-indices d05-frontier))
+                 (dolist (d05-function d05-buttons)
+                   (let ((d05-value (funcall d05-function d05-n)))
+                     (when (or (null d05-limit) (<= d05-value d05-limit))
+                       (setf d05-next (logior d05-next (ash 1 d05-value)))))))
+               (setf d05-frontier (logandc2 d05-next d05-seen)
+                     d05-seen (logior d05-seen d05-frontier))))
+    d05-seen))
+
+(defun d05-mask-sum (d05-mask)
+  (reduce #'+ (d05-bit-indices d05-mask) :initial-value 0))
