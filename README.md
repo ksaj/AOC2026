@@ -45,7 +45,19 @@ clisp main01b.lisp
 
 The `b` versions include both parts of the day's challenge, often revealing opportunities for refactoring, code reuse, or an even more peculiar algorithm. Everything is constantly under revision until the end.
 
-SBCL is awesome and far more common than clisp, but I tend to reserve it for my more polished projects. Clisp is awesome for hacking away at things because it is far more forgiving and doesn't require much debugging.
+SBCL is my preferred Lisp for serious development, but CLISP is my preferred Lisp for jamming. I find it more forgiving about little things like stream buffering, allowing me to concentrate on the mathematics and algorithms rather than implementation details.
+
+When an experiment graduates into something more substantial, I usually "port" it to SBCL, paying closer attention to portability, input/output behaviour and other formalities.
+
+**CLISP is where I play. SBCL is where I polish.**
+
+### Puzzle Inputs
+
+Advent of Code provides personalized puzzle inputs, so yours may differ from mine. Use your own input files locally rather than publishing them in the repository.
+
+Save your input alongside the corresponding Lisp program, for example `main01.txt` for Day 01 or `main05.txt` for Day 05. The `b` versions use the same input unless a separate file is specifically required.
+
+The answers may differ, but the mathematical mischief remains the same.
 
 ## Come Back at Christmas
 
