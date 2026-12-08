@@ -1,3 +1,0 @@
-Seed: cdnbhrvq
-Password start: 1290
-Password length: 16
