@@ -53,7 +53,7 @@ When an experiment graduates into something more substantial, I usually "port" i
 
 ### Puzzle Inputs
 
-Advent of Code provides personalized puzzle inputs, so yours will differ from mine. Use your own input files locally rather than the ones in this repository. Those are only included because they prove *my* inputs.
+Advent of Code provides personalized puzzle inputs, so yours may differ from mine. Use your own input files locally rather than publishing them in the repository.
 
 Save your input alongside the corresponding Lisp program, for example `main01.txt` for Day 01 or `main05.txt` for Day 05. The `b` versions use the same input unless a separate file is specifically required.
 
