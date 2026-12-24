@@ -65,7 +65,7 @@ By encoding the entire forest as a single integer, we can exploit perpendicular 
 
 Let $F$ be the packed forest, with enough padding between rows to prevent horizontal wraparound. A side vector $(a,b)$ and its perpendicular $(-b,a)$ become bit displacements $u,v$. Intersect the four translated corner masks:
 
-$$\operatorname{popcount}(F\ \&\ (F\gg u)\ \&\ (F\gg v)\ \&\ (F\gg(u+v)))$$
+$$\mathrm{popcount}(F\ \&\ (F\gg u)\ \&\ (F\gg v)\ \&\ (F\gg(u+v)))$$
 
 Count set bits for each canonical orientation and size. No individual quadruples of trees need be considered. The algorithm was elegant, despite its alarming conception.
 
@@ -187,7 +187,7 @@ The instructions were clear. Except when I first read them. Generating the seque
 
 For a one-based index $p$ beyond a seed of length $s$, put $q=p-s$. The relevant appended block has length
 
-$$n=\left\lfloor\frac{1+\operatorname{isqrt}(8q-7)}{2}\right\rfloor.$$
+$$n=\left\lfloor\frac{1+\mathrm{isqrt}(8q-7)}{2}\right\rfloor.$$
 
 Its reversed character originated at
 
