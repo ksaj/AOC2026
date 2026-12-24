@@ -18,7 +18,7 @@ Every reusable function has a permanent prefix indicating the day on which it or
 | [05](#day-05-the-microwave) | [06](#day-06-the-airfield-without-a-map) | [07](#day-07-an-unknown-quantity) | [08](#day-08-the-string-that-never-existed) |
 | [09](#day-09-the-forest-has-an-electrical-problem) | [10](#day-10-the-labyrinth-is-an-optional-feature) | [11](#day-11-a-population-of-integers) | [12](#day-12-the-maze-that-became-arithmetic) |
 
-**[🎁 The Advent Library](#the-advent-library)** · [Running the code](#running-the-code) · [Function reference](LIBRARY.md)
+**[The Advent Library](#the-advent-library)** · [Running the code](#running-the-code) · [Function reference](LIBRARY.md)
 
 ## Day 01: Counting without sorting
 
