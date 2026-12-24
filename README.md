@@ -35,7 +35,7 @@ The solution received unanimous approval from a one-man peer review committee. A
 | `d01-frequencies` | Count occurrences of each container ID. |
 | `d01-top-three-product` | Multiply the IDs of the three most or least frequent types. |
 
-[Challenge](https://adventofcode.com/2026/day/1) · [Daily solution](main01.lisp)
+[Challenge](https://adventofcode.com/2026/day/1) · [Part One](main01.lisp) · [Both parts](main01b.lisp)
 
 ## Day 02: The bouncy robot
 
@@ -55,7 +55,7 @@ I didn't actually rearrange the instructions. I had already obtained the distanc
 |---|---|
 | `d02-distance` | Measure forward travel around a repeating colour cycle. |
 
-[Challenge](https://adventofcode.com/2026/day/2) · [Daily solution](main02.lisp)
+[Challenge](https://adventofcode.com/2026/day/2) · [Part One](main02.lisp) · [Both parts](main02b.lisp)
 
 ## Day 03: Can't see the trees for the integers
 
@@ -65,7 +65,7 @@ By encoding the entire forest as a single integer, we can exploit perpendicular 
 
 Let $F$ be the packed forest, with enough padding between rows to prevent horizontal wraparound. A side vector $(a,b)$ and its perpendicular $(-b,a)$ become bit displacements $u,v$. Intersect the four translated corner masks:
 
-$$\mathrm{popcount}(F\ \&\ (F\gg u)\ \&\ (F\gg v)\ \&\ (F\gg(u+v)))$$
+$$\mathrm{popcount}(F \land (F \gg u) \land (F \gg v) \land (F \gg (u+v)))$$
 
 Count set bits for each canonical orientation and size. No individual quadruples of trees need be considered. The algorithm was elegant, despite its alarming conception.
 
@@ -74,7 +74,7 @@ Count set bits for each canonical orientation and size. No individual quadruples
 | `d03-row-mask` | Turn a row of trees into set bits. |
 | `d03-count-squares` | Count aligned and rotated squares in a packed forest. |
 
-[Challenge](https://adventofcode.com/2026/day/3) · [Daily solution](main03.lisp)
+[Challenge](https://adventofcode.com/2026/day/3) · [Part One](main03.lisp) · [Both parts](main03b.lisp)
 
 ## Day 04: A forest of barcodes
 
@@ -95,7 +95,7 @@ The original forest function had been repurposed without its consent. No mathema
 | `d04-minimum-period` | Find the shortest repeating colour pattern consistent with known readings. |
 | `d03-row-mask` ↻ | Forests → barcodes. Now marks any selected character; the original tree behaviour remains the default. |
 
-[Challenge](https://adventofcode.com/2026/day/4) · [Daily solution](main04.lisp)
+[Challenge](https://adventofcode.com/2026/day/4) · [Part One](main04.lisp) · [Both parts](main04b.lisp)
 
 ## Day 05: The microwave
 
@@ -408,12 +408,13 @@ Merry Christmas, from two languages that have considerably more in common than e
 
 Use a Common Lisp implementation such as CLISP. Keep `lib.lisp` alongside the daily scripts and save your own puzzle inputs as `main01.txt` through `main12.txt` in the same directory.
 
-The usual naming convention is `main??.lisp` for Part One and `main??b.lisp` for the combined solution that reports both parts. The current `main01.lisp` through `main04.lisp` already calculate both parts. The `-orig.lisp` snapshots preserve earlier Part One implementations where we subsequently revised them. Day 12 has no additional computational Part Two; its completion script reports the first answer and a Christmas greeting.
+For Days 01–11, `main??.lisp` contains the Part One solution, and `main??b.lisp` contains the updated solution that reports both Part One and Part Two. Both versions use the same corresponding `main??.txt` input file. The `-orig.lisp` snapshots preserve earlier Part One implementations where we subsequently revised them. Day 12 has no additional computational Part Two; its completion script reports the first answer and a Christmas greeting.
 
 For example:
 
 ```sh
 clisp main01.lisp
+clisp main01b.lisp
 clisp main08.lisp
 clisp main08b.lisp
 clisp main12b.lisp
