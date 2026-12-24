@@ -14,9 +14,9 @@ Every reusable function has a permanent prefix indicating the day on which it or
 
 | | | | |
 |---|---|---|---|
-| 🎄 [01](#day-01-counting-without-sorting) | 🎄 [02](#day-02-the-bouncy-robot) | 🎄 [03](#day-03-cant-see-the-trees-for-the-integers) | 🎄 [04](#day-04-a-forest-of-barcodes) |
-| 🎄 [05](#day-05-the-microwave) | 🎄 [06](#day-06-the-airfield-without-a-map) | 🎄 [07](#day-07-an-unknown-quantity) | 🎄 [08](#day-08-the-string-that-never-existed) |
-| 🎄 [09](#day-09-the-forest-has-an-electrical-problem) | 🎄 [10](#day-10-the-labyrinth-is-an-optional-feature) | 🎄 [11](#day-11-a-population-of-integers) | 🎄 [12](#day-12-the-maze-that-became-arithmetic) |
+| [01](#day-01-counting-without-sorting) | [02](#day-02-the-bouncy-robot) | [03](#day-03-cant-see-the-trees-for-the-integers) | [04](#day-04-a-forest-of-barcodes) |
+| [05](#day-05-the-microwave) | [06](#day-06-the-airfield-without-a-map) | [07](#day-07-an-unknown-quantity) | [08](#day-08-the-string-that-never-existed) |
+| [09](#day-09-the-forest-has-an-electrical-problem) | [10](#day-10-the-labyrinth-is-an-optional-feature) | [11](#day-11-a-population-of-integers) | [12](#day-12-the-maze-that-became-arithmetic) |
 
 **[🎁 The Advent Library](#the-advent-library)** · [Running the code](#running-the-code) · [Function reference](LIBRARY.md)
 
