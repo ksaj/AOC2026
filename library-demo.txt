@@ -1,0 +1,4 @@
+rgbr?brgb
+r?brgbr?b
+rgbrgb?gb
+rgbrgvrgb
